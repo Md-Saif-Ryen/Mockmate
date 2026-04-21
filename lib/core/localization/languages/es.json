@@ -1,0 +1,54 @@
+{
+"app_name": "MockMate",
+"welcome": "¡Bienvenido a bordo!",
+"welcome_sub": "Comienza tu viaje con nosotros",
+"lets_start": "Comencemos",
+"lets_start_sub": "Cuéntanos sobre ti",
+"almost_there": "¡Casi allí!",
+"almost_there_sub": "Comparte tu experiencia",
+"you_are_amazing": "¡Eres increíble!",
+"you_are_amazing_sub": "Completa tu perfil",
+
+"step": "Paso",
+"of": "de",
+"back": "Atrás",
+"next": "Siguiente",
+"finish": "Finalizar",
+
+"personal_info": "Información Personal",
+"personal_info_sub": "Por favor, ingresa tus detalles para comenzar",
+"name": "Nombre Completo",
+"email": "Correo Electrónico",
+"phone": "Número de Teléfono",
+"name_hint": "Juan Pérez",
+"email_hint": "juan@example.com",
+"phone_hint": "+51 987654321",
+
+"select_role": "Selecciona tu Rol",
+"select_role_sub": "Elige el rol que mejor te describa",
+"search_role": "Buscar rol...",
+
+"experience_level": "Nivel de Experiencia",
+"experience_sub": "¿Cuántos años de experiencia tienes?",
+"years": "años",
+"fresher": "Principiante",
+"expert": "Experto",
+
+"your_skills": "Tus Habilidades",
+"skills_sub": "Selecciona las habilidades en las que eres competente",
+"skills_available": "habilidades disponibles para tu rol",
+"no_skills": "No hay habilidades predefinidas para este rol",
+"add_skills_manually": "Aún puedes agregar tus habilidades manualmente",
+"select_skill": "Por favor selecciona al menos una habilidad",
+
+"fill_all_fields": "Por favor completa todos los campos",
+"valid_email": "Ingresa un correo electrónico válido",
+"valid_phone": "Ingresa un número de teléfono válido",
+"select_skills": "Por favor selecciona al menos una habilidad",
+"error_saving": "Error al guardar los datos",
+
+"dark_mode": "Modo Oscuro",
+"light_mode": "Modo Claro",
+"system_mode": "Modo Sistema",
+"language": "Idioma"
+}

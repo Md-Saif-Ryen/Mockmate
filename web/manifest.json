@@ -1,0 +1,35 @@
+{
+    "name": "mockmate",
+    "short_name": "mockmate",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0175C2",
+    "theme_color": "#0175C2",
+    "description": "MockMate is an offline-first interview simulator mobile application built using Flutter, designed to help users practice and improve their interview skills without relying on internet connectivity.  The app provides a realistic interview environment where users can select their target role, answer curated questions, and receive instant feedback powered by a rule-based evaluation engine. It analyzes answers using keyword matching, logical structure detection, and response quality metrics to generate meaningful scores and suggestions.  MockMate focuses on accessibility, performance, and privacy by keeping all data and evaluation logic on-device using Hive local storage.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

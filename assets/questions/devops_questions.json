@@ -1,0 +1,28 @@
+[
+  {
+    "id": "d1",
+    "question": "What is DevOps?",
+    "role": "DevOps Engineer",
+    "category": "Core",
+    "difficulty": 1,
+    "type": "subjective",
+    "questionData": {
+      "keywords": ["development", "operations", "collaboration", "automation", "ci/cd"],
+      "sampleAnswer": "DevOps is a set of practices that combines software development (Dev) and IT operations (Ops)...",
+      "maxScore": 10
+    }
+  },
+  {
+    "id": "d2",
+    "question": "Which tool is primarily used for Continuous Integration?",
+    "role": "DevOps Engineer",
+    "category": "Core",
+    "difficulty": 1,
+    "type": "mcq",
+    "questionData": {
+      "options": ["Docker", "Kubernetes", "Jenkins", "Terraform"],
+      "correctOptionIndex": 2,
+      "explanation": "Jenkins is the most popular CI/CD automation tool..."
+    }
+  }
+]

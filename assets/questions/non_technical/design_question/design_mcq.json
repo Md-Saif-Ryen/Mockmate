@@ -1,0 +1,15 @@
+[
+  {
+    "id": "design_mcq_1",
+    "question": "What is the primary purpose of user research?",
+    "role": "UI/UX Designer",
+    "category": "Design",
+    "difficulty": 1,
+    "type": "mcq",
+    "questionData": {
+      "options": ["Understand users", "Create mockups", "Write code", "Test product"],
+      "correctOptionIndex": 0,
+      "explanation": "User research helps understand user needs and behaviors."
+    }
+  }
+]
