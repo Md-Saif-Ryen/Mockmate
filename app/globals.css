@@ -1,26 +1,220 @@
+/* app/globals.css */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Custom Theme Variables */
+@theme {
+  /* Colors */
+  --color-surface-tint: #b4c5ff;
+  --color-on-primary-container: #eeefff;
+  --color-outline: #8d90a0;
+  --color-error-container: #93000a;
+  --color-on-background: #e1e2ed;
+  --color-surface-container-high: #282a32;
+  --color-on-tertiary: #581e00;
+  --color-surface-container: #1d1f27;
+  --color-background: #11131b;
+  --color-primary: #b4c5ff;
+  --color-secondary: #7bd0ff;
+  --color-tertiary-fixed-dim: #ffb596;
+  --color-inverse-surface: #e1e2ed;
+  --color-secondary-container: #00a6e0;
+  --color-tertiary-fixed: #ffdbcd;
+  --color-on-secondary-fixed-variant: #004c69;
+  --color-surface-container-lowest: #0c0e16;
+  --color-on-secondary-fixed: #001e2c;
+  --color-on-primary-fixed-variant: #003ea8;
+  --color-primary-fixed: #dbe1ff;
+  --color-on-error: #690005;
+  --color-tertiary-container: #bc4800;
+  --color-secondary-fixed-dim: #7bd0ff;
+  --color-surface-container-low: #191b23;
+  --color-inverse-on-surface: #2e3039;
+  --color-on-surface-variant: #c3c6d7;
+  --color-error: #ffb4ab;
+  --color-surface-variant: #32343d;
+  --color-on-secondary: #00354a;
+  --color-inverse-primary: #0053db;
+  --color-on-primary: #002a78;
+  --color-surface-container-highest: #32343d;
+  --color-on-tertiary-fixed-variant: #7d2d00;
+  --color-surface-dim: #11131b;
+  --color-surface-bright: #373942;
+  --color-secondary-fixed: #c4e7ff;
+  --color-primary-fixed-dim: #b4c5ff;
+  --color-outline-variant: #434655;
+  --color-on-surface: #e1e2ed;
+  --color-on-primary-fixed: #00174b;
+  --color-on-secondary-container: #00374d;
+  --color-tertiary: #ffb596;
+  --color-on-tertiary-fixed: #360f00;
+  --color-primary-container: #2563eb;
+  --color-on-error-container: #ffdad6;
+  --color-surface: #11131b;
+  --color-on-tertiary-container: #ffede6;
+
+  /* Spacing */
+  --spacing-sm: 8px;
+  --spacing-gutter: 24px;
+  --spacing-xl: 48px;
+  --spacing-base: 4px;
+  --spacing-2xl: 80px;
+  --spacing-container_max_width: 1280px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xs: 4px;
+
+  /* Border Radius */
+  --radius-default: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  /* Font Family */
+  --font-family-headline-xl: Inter, sans-serif;
+  --font-family-body-md: Inter, sans-serif;
+  --font-family-display-lg-mobile: Inter, sans-serif;
+  --font-family-body-sm: Inter, sans-serif;
+  --font-family-display-lg: Inter, sans-serif;
+  --font-family-headline-lg: Inter, sans-serif;
+  --font-family-label-caps: Inter, sans-serif;
+
+  /* Font Size */
+  --font-size-headline-xl: 36px;
+  --font-size-headline-xl--line-height: 1.2;
+  --font-size-headline-xl--letter-spacing: -0.02em;
+  --font-size-headline-xl--font-weight: 700;
+  
+  --font-size-body-md: 16px;
+  --font-size-body-md--line-height: 1.6;
+  --font-size-body-md--font-weight: 400;
+  
+  --font-size-display-lg-mobile: 40px;
+  --font-size-display-lg-mobile--line-height: 1.2;
+  --font-size-display-lg-mobile--letter-spacing: -0.02em;
+  --font-size-display-lg-mobile--font-weight: 800;
+  
+  --font-size-body-sm: 14px;
+  --font-size-body-sm--line-height: 1.5;
+  --font-size-body-sm--font-weight: 400;
+  
+  --font-size-display-lg: 64px;
+  --font-size-display-lg--line-height: 1.1;
+  --font-size-display-lg--letter-spacing: -0.04em;
+  --font-size-display-lg--font-weight: 800;
+  
+  --font-size-headline-lg: 24px;
+  --font-size-headline-lg--line-height: 1.4;
+  --font-size-headline-lg--font-weight: 600;
+  
+  --font-size-label-caps: 12px;
+  --font-size-label-caps--line-height: 1.0;
+  --font-size-label-caps--letter-spacing: 0.1em;
+  --font-size-label-caps--font-weight: 600;
+
+  /* Animations */
+  --animate-spin-slow: spin 10s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 3s ease-in-out infinite;
+  --animate-scroll: scroll 30s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass {
+    background: rgba(29, 31, 39, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .glow-accent {
+    background: radial-gradient(circle at center, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+  }
+  
+  .text-gradient {
+    background: linear-gradient(to right, #b4c5ff, #7bd0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .voice-wave {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 40px;
+  }
+  
+  .wave-bar {
+    width: 4px;
+    background: #b4c5ff;
+    border-radius: 2px;
+  }
+  
+  .pause-scroll:hover {
+    animation-play-state: paused;
   }
 }
 
+/* Global Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1d1f27;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b4c5ff;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7bd0ff;
+}
+
+/* Material Icons */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+}
+
+/* Base Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-family-body-md);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-size-body-md--font-weight);
+  line-height: var(--font-size-body-md--line-height);
+}
+
+::selection {
+  background-color: rgba(180, 197, 255, 0.3);
 }

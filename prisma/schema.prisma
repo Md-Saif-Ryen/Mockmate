@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  avatar        String?
+  provider      String
+  providerId    String?
+  role          String    @default("user")
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Profile completion flag
+  isProfileComplete Boolean  @default(false)
+  
+  // Personal Information (Required)
+  phoneNumber       String?   // Required
+  dateOfBirth       DateTime? // Required
+  gender            String?   // Required (Male/Female/Other/Prefer not to say)
+  currentLocation   String?   // Required (City, Country)
+  
+  // Professional Information (Required)
+  currentJobTitle   String?   // Required
+  currentCompany    String?   // Required
+  yearsOfExperience Int?      // Required
+  industry          String?   // Required (e.g., IT, Finance, Healthcare)
+  
+  // Education (Required)
+  highestEducation  String?   // Required (Bachelor's, Master's, PhD, etc.)
+  university        String?   // Required
+  graduationYear    Int?      // Required
+  fieldOfStudy      String?   // Required (e.g., Computer Science, Business)
+  
+  // Skills & Expertise (Required)
+  primarySkills     String?   // Required (comma-separated list)
+  secondarySkills   String?   // Optional (comma-separated list)
+  certifications    String?   // Optional (comma-separated list)
+  languages         String?   // Optional (comma-separated list)
+  
+  // Work Preferences (Required)
+  preferredWorkType String?   // Required (Remote/Hybrid/On-site)
+  preferredJobRoles String?   // Required (comma-separated list)
+  targetIndustries  String?   // Required (comma-separated list)
+  expectedSalary    String?   // Optional
+  noticePeriod      String?   // Optional (Immediate/15 days/30 days/60 days)
+  
+  // Additional Information (Optional)
+  linkedinUrl       String?   // Optional
+  githubUrl         String?   // Optional
+  portfolioUrl      String?   // Optional
+  resumeUrl         String?   // Optional (URL to stored resume)
+  additionalInfo    String?   // Optional (Textarea for extra details)
+  
+  // Interview Preferences (Optional)
+  preferredInterviewLanguages String? // Optional (comma-separated)
+  availableTimeSlots String?   // Optional (JSON string for time slots)
+  
+  sessions      Session[]
+  accounts      Account[]
+}
+
+model Account {
+  id                String   @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  
+  @@unique([identifier, token])
+}
